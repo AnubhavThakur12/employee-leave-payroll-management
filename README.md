@@ -1,48 +1,56 @@
 # Employee Leave & Payroll Management System
 
-A web-based Employee Leave and Payroll Management System developed using Python and Django. The application helps organizations manage employee records, leave applications, approvals, and monthly payroll information through a centralized dashboard.
+A web-based Employee Leave & Payroll Management System developed using **Python and Django**. This application provides a centralized platform to manage employee records, leave applications, approvals, and monthly payroll information.
 
-## Features
+## Key Features
 
-### Employee Management
-- Add and manage employee records.
-- View employee information.
-- Search employee records.
-- Delete employee records.
+### 1. Employee Management
+- Add, view, search, and manage employee records.
+- Maintain employee information, departments, and designations.
+- Manage employee details through an administrative interface.
 
-### Leave Management
-- Apply for leave.
-- View leave applications.
-- Approve or reject leave requests.
-- Track leave application status.
+### 2. Leave Management
+- Submit employee leave applications.
+- View and track leave requests.
+- Approve or reject leave applications.
+- Monitor leave application statuses.
 
-### Payroll Management
+### 3. Payroll Management
 - Generate monthly payroll records.
-- Calculate net salary automatically.
+- Automatically calculate net salary.
 - Include bonuses and deductions.
 - Prevent duplicate monthly payroll records.
-- Mark payroll records as paid.
+- Update payroll payment status.
 
-### Authentication & Employee Portal
-- Secure login and logout functionality.
+### 4. Authentication & Employee Portal
+- Login and logout functionality.
 - Staff-only administrative access.
-- Employee self-service portal.
-- Employees can apply for leave and view their own leave and payroll records.
+- Dedicated employee self-service portal.
+- Employees can view their own leave and payroll records.
+- Employees can submit leave applications.
 
 ## Technologies Used
 
-- **Language:** Python
-- **Framework:** Django
-- **Frontend:** HTML, CSS, Bootstrap
-- **Database:** SQLite
-- **Tools:** Visual Studio Code, Git, GitHub
+| Technology | Purpose |
+|---|---|
+| Python | Backend programming |
+| Django | Web framework |
+| SQLite | Database |
+| HTML5 | Page structure |
+| CSS3 | Styling |
+| Bootstrap | Frontend design |
+| Git & GitHub | Version control |
 
 ## Project Structure
 
 ```text
-EmployeeManagementSystem/
+employee-leave-payroll-management/
 │
 ├── config/
+│   ├── settings.py
+│   ├── urls.py
+│   └── ...
+│
 ├── employees/
 ├── leaves/
 ├── payroll/
@@ -55,11 +63,15 @@ EmployeeManagementSystem/
 
 ## Installation & Setup
 
+### Prerequisites
+- Python installed
+- Git installed
+
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
-cd YOUR_REPOSITORY
+git clone https://github.com/AnubhavThakur12/employee-leave-payroll-management.git
+cd employee-leave-payroll-management
 ```
 
 ### 2. Create a virtual environment
@@ -79,20 +91,26 @@ venv\Scripts\activate
 ### 4. Install dependencies
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
 ### 5. Configure environment variables
 
-Create a `.env` file in the project root directory.
+Create a `.env` file in the project root directory, alongside `manage.py`.
 
-Add your own Django secret key:
+Add:
 
 ```env
 DJANGO_SECRET_KEY=your_generated_secret_key
 ```
 
-Never upload your `.env` file or expose your secret key publicly.
+Generate a secret key using:
+
+```bash
+python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
+```
+
+Keep your `.env` file private. Never upload it to GitHub.
 
 ### 6. Apply database migrations
 
@@ -106,34 +124,40 @@ python manage.py migrate
 python manage.py createsuperuser
 ```
 
-### 8. Start the development server
+### 8. Run the development server
 
 ```bash
 python manage.py runserver
 ```
 
-Open your browser and visit:
+Open the application:
 
-```text
 http://127.0.0.1:8000/
-```
 
 ## Learning Outcomes
 
-Through this project, I gained practical experience in:
+This project provided practical experience with:
 
-- Python and Django web development.
-- Database design and ORM operations.
+- Django application development.
+- Database models and Django ORM.
 - CRUD operations.
-- User authentication and authorization.
+- User authentication and access control.
 - Form handling and input validation.
-- Payroll calculations.
+- Payroll calculations and data management.
 - Git and GitHub version control.
+
+## Future Improvements
+
+- Employee profile editing.
+- Dashboard charts and analytics.
+- Automated payroll reports.
+- Improved automated testing.
+- Production deployment and security hardening.
 
 ## Project Status
 
-Educational project developed to demonstrate practical web development skills using Django. It is not intended for production use without further security hardening, testing, and deployment configuration.
+Developed as an educational web development project to demonstrate practical Python and Django skills. Additional testing and security configuration are required before production deployment.
 
-## Author
+## Repository
 
-Developed as a Python and Django web development project.
+[View the project on GitHub](https://github.com/AnubhavThakur12/employee-leave-payroll-management)
