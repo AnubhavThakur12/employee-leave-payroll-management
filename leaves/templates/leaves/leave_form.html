@@ -1,0 +1,52 @@
+
+{% extends 'employees/base.html' %}
+
+{% block content %}
+
+<div class="form-container">
+    <h2>Apply for Leave</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label class="form-label">Select Employee</label>
+        <select name="employee" class="form-select mb-3" required>
+            <option value="">Choose Employee</option>
+            {% for employee in employees %}
+            <option value="{{ employee.id }}">
+                {{ employee.full_name }} ({{ employee.employee_id }})
+            </option>
+            {% endfor %}
+        </select>
+
+        <label class="form-label">Leave Type</label>
+        <select name="leave_type" class="form-select mb-3" required>
+            <option value="">Choose Leave Type</option>
+            <option value="Casual">Casual Leave</option>
+            <option value="Sick">Sick Leave</option>
+            <option value="Earned">Earned Leave</option>
+        </select>
+
+        <label class="form-label">Start Date</label>
+        <input type="date" name="start_date"
+               class="form-control mb-3" required>
+
+        <label class="form-label">End Date</label>
+        <input type="date" name="end_date"
+               class="form-control mb-3" required>
+
+        <label class="form-label">Reason</label>
+        <textarea name="reason" class="form-control mb-3"
+                  rows="4" required></textarea>
+
+        <button type="submit" class="btn btn-primary">
+            Submit Application
+        </button>
+
+        <a href="{% url 'leave_list' %}" class="btn btn-secondary">
+            Cancel
+        </a>
+    </form>
+</div>
+
+{% endblock %}

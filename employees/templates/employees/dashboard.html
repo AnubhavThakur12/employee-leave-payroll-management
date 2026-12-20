@@ -1,0 +1,44 @@
+
+{% extends 'employees/base.html' %}
+
+{% block title %}Dashboard | EMS{% endblock %}
+
+{% block content %}
+
+<h2>Dashboard</h2>
+
+<p class="text-muted">
+    Welcome to the Employee Management System.
+</p>
+
+<div class="row mt-4">
+
+    <div class="col-md-4">
+        <div class="stat-card">
+            <h6>Total Employees</h6>
+            <h2>{{ total_employees }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="stat-card">
+            <h6>Total Departments</h6>
+            <h2>{{ total_departments }}</h2>
+        </div>
+    </div>
+
+</div>
+
+<div class="mt-4">
+    <a href="{% url 'employee_list' %}"
+       class="btn btn-primary">
+        View Employees
+    </a>
+
+    <a href="{% url 'add_employee' %}"
+       class="btn btn-success">
+        Add New Employee
+    </a>
+</div>
+
+{% endblock %}

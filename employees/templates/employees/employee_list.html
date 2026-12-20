@@ -1,0 +1,89 @@
+
+{% extends 'employees/base.html' %}
+
+{% block title %}Employees | EMS{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center">
+    <h2>Employee Directory</h2>
+
+    <a href="{% url 'add_employee' %}"
+       class="btn btn-primary">
+        + Add Employee
+    </a>
+</div>
+
+<form method="GET" class="my-4">
+    <div class="input-group">
+        <input type="text"
+               name="q"
+               value="{{ query }}"
+               class="form-control"
+               placeholder="Search by name, ID or department">
+
+        <button class="btn btn-dark" type="submit">
+            Search
+        </button>
+    </div>
+</form>
+
+<div class="table-responsive">
+<table class="table table-bordered table-hover bg-white">
+
+    <thead class="table-dark">
+        <tr>
+            <th>Employee ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Department</th>
+            <th>Designation</th>
+            <th>Salary</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        {% for employee in employees %}
+
+        <tr>
+            <td>{{ employee.employee_id }}</td>
+            <td>{{ employee.full_name }}</td>
+            <td>{{ employee.email }}</td>
+            <td>{{ employee.get_department_display }}</td>
+            <td>{{ employee.designation }}</td>
+            <td>₹{{ employee.salary }}</td>
+
+            <td>
+                <form method="POST"
+                      action="{% url 'delete_employee' employee.employee_id %}">
+
+                    {% csrf_token %}
+
+                    <button type="submit"
+                            class="btn btn-danger btn-sm"
+                            onclick="return confirm('Delete this employee?')">
+                        Delete
+                    </button>
+
+                </form>
+            </td>
+        </tr>
+
+        {% empty %}
+
+        <tr>
+            <td colspan="7" class="text-center">
+                No employees found.
+            </td>
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+</div>
+
+{% endblock %}
